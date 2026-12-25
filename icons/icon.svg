@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Deep navy rounded-square background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3c7a" />
+      <stop offset="100%" stop-color="#0f1f44" />
+    </linearGradient>
+
+    <!-- Bowling pin 3D white shading -->
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dfe6f2" />
+      <stop offset="35%" stop-color="#ffffff" />
+      <stop offset="72%" stop-color="#f2f5fb" />
+      <stop offset="100%" stop-color="#c9d3e6" />
+    </linearGradient>
+
+    <!-- Red pin stripe shading -->
+    <linearGradient id="stripeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c81e24" />
+      <stop offset="40%" stop-color="#f03238" />
+      <stop offset="100%" stop-color="#b5191f" />
+    </linearGradient>
+
+    <!-- Crown gold gradient -->
+    <linearGradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff08a" />
+      <stop offset="45%" stop-color="#ffc828" />
+      <stop offset="100%" stop-color="#df8c00" />
+    </linearGradient>
+
+    <linearGradient id="crownBandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd54a" />
+      <stop offset="100%" stop-color="#c97400" />
+    </linearGradient>
+
+    <!-- Spherical 3D lighting overlay for the bowling ball -->
+    <radialGradient id="ballShade" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="72%" stop-color="#091026" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#070d20" stop-opacity="0.44" />
+    </radialGradient>
+
+    <!-- Glossy highlight on ball -->
+    <radialGradient id="ballGloss" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Standard bowling pin silhouette (centered at x=0, head top y=22, base y=96) -->
+    <path
+      id="pinShape"
+      d="M 0,21
+         C 5.2,21 8.4,24.6 8.4,29.5
+         C 8.4,33.0 6.2,35.8 5.2,38.4
+         C 4.6,40.0 4.8,42.5 5.8,45.8
+         C 8.2,53.2 13.6,61.5 13.6,72.0
+         C 13.6,81.5 10.6,90.0 7.6,96.0
+         L -7.6,96.0
+         C -10.6,90.0 -13.6,81.5 -13.6,72.0
+         C -13.6,61.5 -8.2,53.2 -5.8,45.8
+         C -4.8,42.5 -4.6,40.0 -5.2,38.4
+         C -6.2,35.8 -8.4,33.0 -8.4,29.5
+         C -8.4,24.6 -5.2,21 0,21 Z"
+    />
+
+    <clipPath id="pinClip">
+      <use href="#pinShape" />
+    </clipPath>
+
+    <!-- Reusable bowling pin group -->
+    <g id="bowlingPin">
+      <use href="#pinShape" fill="url(#pinGrad)" />
+      <g clip-path="url(#pinClip)">
+        <!-- Two classic red neck stripes -->
+        <rect x="-12" y="40.5" width="24" height="3.8" fill="url(#stripeGrad)" />
+        <rect x="-12" y="46.8" width="24" height="3.8" fill="url(#stripeGrad)" />
+      </g>
+      <use
+        href="#pinShape"
+        fill="none"
+        stroke="#0c1833"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- Clip for bowling ball -->
+    <clipPath id="ballClip">
+      <circle cx="64" cy="82" r="33" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square badge background -->
+  <rect x="4" y="4" width="120" height="120" rx="26" ry="26" fill="url(#bgGrad)" />
+  <rect
+    x="5.5"
+    y="5.5"
+    width="117"
+    height="117"
+    rx="24.5"
+    ry="24.5"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.18"
+    stroke-width="2"
+  />
+
+  <!-- Two standard bowling pins behind the ball -->
+  <g transform="translate(36, 4) rotate(-13, 0, 74)">
+    <use href="#bowlingPin" />
+  </g>
+  <g transform="translate(92, 4) rotate(13, 0, 74)">
+    <use href="#bowlingPin" />
+  </g>
+
+  <!-- Golden crown perched above the bowling ball -->
+  <g>
+    <!-- Subtle shadow under crown -->
+    <ellipse cx="64" cy="45.5" rx="18" ry="3.5" fill="#081229" fill-opacity="0.45" />
+
+    <!-- Crown body -->
+    <path
+      d="M 46.5,41.5
+         L 42.5,21.5
+         L 54.5,31.0
+         L 64.0,15.5
+         L 73.5,31.0
+         L 85.5,21.5
+         L 81.5,41.5
+         Q 64.0,45.5 46.5,41.5 Z"
+      fill="url(#crownGrad)"
+      stroke="#0c1833"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Crown bottom band -->
+    <path
+      d="M 46.2,37.8
+         Q 64.0,41.2 81.8,37.8
+         L 81.3,42.3
+         Q 64.0,46.0 46.7,42.3 Z"
+      fill="url(#crownBandGrad)"
+      stroke="#0c1833"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+
+    <!-- Crown peak orbs -->
+    <circle cx="42.5" cy="20.0" r="3.1" fill="#ffe978" stroke="#0c1833" stroke-width="1.6" />
+    <circle cx="64.0" cy="14.2" r="3.6" fill="#fff29a" stroke="#0c1833" stroke-width="1.6" />
+    <circle cx="85.5" cy="20.0" r="3.1" fill="#ffe978" stroke="#0c1833" stroke-width="1.6" />
+
+    <!-- Small center jewel accent -->
+    <circle cx="64.0" cy="34.5" r="2.3" fill="#ef2d3b" stroke="#8a1219" stroke-width="0.9" />
+    <circle cx="53.5" cy="36.2" r="1.7" fill="#2589ff" stroke="#10448a" stroke-width="0.8" />
+    <circle cx="74.5" cy="36.2" r="1.7" fill="#22c55e" stroke="#106b31" stroke-width="0.8" />
+  </g>
+
+  <!-- Soft drop shadow behind bowling ball -->
+  <circle cx="64" cy="84.5" r="34" fill="#071024" fill-opacity="0.5" />
+
+  <!-- Rainbow bowling ball -->
+  <g clip-path="url(#ballClip)">
+    <!-- Vivid diagonal rainbow stripes -->
+    <g transform="rotate(-28, 64, 82)">
+      <rect x="20" y="42" width="88" height="14.5" fill="#ef2d3b" />
+      <rect x="20" y="56.5" width="88" height="12.5" fill="#ff841a" />
+      <rect x="20" y="69" width="88" height="12.5" fill="#ffd426" />
+      <rect x="20" y="81.5" width="88" height="12.5" fill="#22c55e" />
+      <rect x="20" y="94" width="88" height="12.5" fill="#2589ff" />
+      <rect x="20" y="106.5" width="88" height="17" fill="#8b3dff" />
+    </g>
+
+    <!-- 3D spherical lighting -->
+    <circle cx="64" cy="82" r="33" fill="url(#ballShade)" />
+
+    <!-- Glossy specular highlight -->
+    <ellipse
+      cx="50"
+      cy="66"
+      rx="11"
+      ry="6.5"
+      transform="rotate(-32, 50, 66)"
+      fill="url(#ballGloss)"
+    />
+  </g>
+
+  <!-- Crisp outer border on bowling ball -->
+  <circle cx="64" cy="82" r="33" fill="none" stroke="#0c1833" stroke-width="2.2" />
+
+  <!-- Three classic bowling ball finger holes -->
+  <g>
+    <!-- Finger hole 1 (upper left) -->
+    <circle cx="63.5" cy="70.5" r="4.1" fill="#0e1a36" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1" />
+    <!-- Finger hole 2 (upper right) -->
+    <circle cx="76.0" cy="73.5" r="4.1" fill="#0e1a36" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1" />
+    <!-- Thumb hole (lower) -->
+    <circle cx="67.5" cy="85.5" r="4.9" fill="#0e1a36" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" />
+  </g>
+</svg>
